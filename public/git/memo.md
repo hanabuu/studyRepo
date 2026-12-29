@@ -495,3 +495,28 @@ sudo update-ca-trust
 > git config --global --unset http.sslCAInfo                                    //sslCAInfを消す
 > git config --global http."https://gitlab.com/(一方のサイトURL)".sslCAInfo "C:\work\xx.crt(証明書パス)"    // 特定のサイトだけのsslCAInfoを作る
 ```
+
+### gitのアカウントを仕事とプライベートでsshにつなぐ
+
+sshキーはそれぞれ作る
+
+``` ~/.ssh/config
+Host github-work
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/XXX
+  IdentitiesOnly yes
+  
+Host github-personal
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/XXX
+  IdentitiesOnly yes
+```
+
+git cloneするときにURLが`git@github.com:<ユーザー名>/リポジトリ名.git`なので、`github.com` の部分をプライベートなら`github-personal`にしてクローンする。
+
+``` example
+git clone git@github-personal:<ユーザー名>/リポジトリ名.git
+```
+
